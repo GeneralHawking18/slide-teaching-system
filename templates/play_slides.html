@@ -1,0 +1,90 @@
+<html>
+<head>
+    <title>Play slides</title>
+    <style>
+        /* CSS */
+        .container {
+          position: relative;
+        }
+
+        .controls {
+          position: absolute;
+          bottom: 10px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        button {
+          font-size: 20px;
+        }
+
+        input {
+          width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Play slides</h1>
+    <div class="container">
+      <iframe id="slides" src="{{ slide_url }}" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+      <div class="controls">
+        <button id="prev"> < </button>
+        <input id="slide-number" type="number" min="1" max="10" value="1">
+        <button id="next"> > </button>
+        <!-- Add a button to speak the speaker notes -->
+        <button id="speak"> 🗣️ </button>
+      </div>
+    </div>
+    <audio id="audio" controls autoplay></audio>
+    <script>
+        // JavaScript
+        // Get the elements from the document
+        var slides = document.getElementById("slides");
+        var prev = document.getElementById("prev");
+        var next = document.getElementById("next");
+        var slideNumber = document.getElementById("slide-number");
+        // Get the speak button from the document
+        var speak = document.getElementById("speak");
+
+        // Define a function to update the slide URL based on the input value
+        function updateSlide() {
+          var value = slideNumber.value;
+          slides.src = "{{ url }}" + "#slide=id.p" + value;
+        }
+
+        // Add event listeners to the buttons and the input
+        prev.addEventListener("click", function() {
+          // Decrease the input value by 1 and update the slide
+          slideNumber.value = Math.max(1, Number(slideNumber.value) - 1);
+          updateSlide();
+        });
+
+        next.addEventListener("click", function() {
+          // Increase the input value by 1 and update the slide
+          slideNumber.value = Math.min(10, Number(slideNumber.value) + 1);
+          updateSlide();
+        });
+
+        slideNumber.addEventListener("change", function() {
+          // Update the slide when the input value changes
+          updateSlide();
+        });
+
+        // Add an event listener to the speak button
+        speak.addEventListener("click", function() {
+          // Get the presentation id from the url variable
+          var presentation_id = "{{ url }}".split("/")[5];
+          // Get the slide number from the input value
+          var slide_number = slideNumber.value;
+          // Send a GET request to the /speak route with the presentation id and the slide number as parameters
+          fetch("/speak/" + presentation_id + "/" + slide_number).then(function(response) {
+            return response.blob();
+          }).then(function(blob) {
+            // Create a URL from the blob and set it as the source of the audio element
+            var url = URL.createObjectURL(blob);
+            audio.src = url;
+          });
+        });
+    </script>
+</body>
+</html>
