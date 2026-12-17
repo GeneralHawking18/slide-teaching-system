@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Slide Teaching System</title>
+</head>
+<body>
+    <h1>Slide Teaching System</h1>
+    {% if name %}
+        <p>Welcome, {{ name }}!</p>
+        <ul>
+            <li><a href="{{ url_for('main.upload_slide') }}">Upload a presentation</a></li>
+            <li><a href="{{ url_for('main.record_audio') }}">Record narration</a></li>
+            <li><a href="{{ url_for('main.read_content') }}">Text to speech</a></li>
+        </ul>
+        <a href="{{ url_for('main.logout') }}"><button>Logout</button></a>
+    {% else %}
+        <a href="{{ url_for('main.login') }}"><button>Login with Google</button></a>
+    {% endif %}
+</body>
+</html>

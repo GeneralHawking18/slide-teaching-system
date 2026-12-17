@@ -1,0 +1,26 @@
+# Secrets
+.env
+*.pem
+*.key
+*.crt
+*.csr
+client_secret*.json
+service_acc*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime output
+temp/
+*.mp3
+*.wav
+*.mp4
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*~
